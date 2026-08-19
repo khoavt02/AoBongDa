@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+	<title>Áo Cầu Lông</title>
+	<rect width="800" height="600" fill="#0E1013"/>
+	<rect x="0" y="560" width="800" height="4" fill="#E4231B"/>
+	<g transform="translate(400,300)" fill="none" stroke="#F4F5F7" stroke-width="3" stroke-opacity="0.85">
+		<circle cy="-90" r="28"/>
+		<path d="M-24,-68 L-95,120 M-8,-64 L-32,130 M8,-64 L32,130 M24,-68 L95,120"/>
+		<path d="M-95,120 L95,120" stroke="#E4231B"/>
+	</g>
+</svg>

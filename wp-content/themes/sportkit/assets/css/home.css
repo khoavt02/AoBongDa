@@ -1,0 +1,136 @@
+.sk-section--surface { background: var(--sk-surface); }
+
+/* Hero — full-width banner photo with the headline/CTA overlaid on
+   top, rather than a split content/image grid. The image always runs
+   edge-to-edge at the true viewport width; a left-to-right scrim keeps
+   the overlaid text legible against whatever photo is dropped in via
+   the sportkit_hero_image_url filter. */
+.sk-hero {
+	position: relative;
+	overflow: hidden;
+	color: #fff;
+	min-height: 420px;
+	display: flex;
+	align-items: center;
+}
+.sk-hero__media { position: absolute; inset: 0; z-index: 0; background: var(--sk-ink); }
+.sk-hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: 68% center; }
+/* The gradient's stops are tuned per breakpoint rather than left as a
+   single set of percentages — on a narrow mobile viewport, "35%" is
+   only ~130px, nowhere near enough to stay behind the overlaid text,
+   so the scrim needs to reach much further across on small screens. */
+.sk-hero__media::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(90deg, rgba(14, 16, 19, 0.88) 0%, rgba(14, 16, 19, 0.75) 55%, rgba(14, 16, 19, 0.4) 82%, rgba(14, 16, 19, 0.1) 100%);
+}
+@media (min-width: 1024px) {
+	.sk-hero__media::after {
+		background: linear-gradient(90deg, rgba(14, 16, 19, 0.85) 0%, rgba(14, 16, 19, 0.6) 35%, rgba(14, 16, 19, 0.15) 65%, rgba(14, 16, 19, 0) 82%);
+	}
+}
+.sk-hero__overlay { position: relative; z-index: 1; padding-block: var(--sk-space-14); }
+.sk-hero__content { max-width: 460px; }
+.sk-hero__title {
+	font-size: var(--sk-text-3xl);
+	text-transform: uppercase;
+	color: #fff;
+}
+.sk-hero__subtitle {
+	font-size: var(--sk-text-lg);
+	color: rgba(255, 255, 255, 0.85);
+	max-width: 40ch;
+}
+.sk-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sk-space-4); margin-top: var(--sk-space-6); }
+
+@media (min-width: 768px) {
+	.sk-hero { min-height: 480px; }
+}
+@media (min-width: 1024px) {
+	.sk-hero { min-height: 560px; }
+	.sk-hero__title { font-size: var(--sk-text-4xl); }
+}
+@media (min-width: 1280px) {
+	.sk-hero { min-height: 620px; }
+}
+
+/* Trust bar — 2 columns on mobile, one clean row of 5 on desktop */
+.sk-trust { border-bottom: 1px solid var(--sk-line); background: var(--sk-ink); }
+.sk-trust__list {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: var(--sk-space-6) var(--sk-space-4);
+	padding-block: var(--sk-space-8);
+}
+.sk-trust__item {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--sk-space-2);
+	text-align: center;
+	font-size: 0.95rem;
+	font-weight: 600;
+	color: #fff;
+}
+.sk-trust__icon { color: var(--sk-accent); flex: 0 0 auto; }
+.sk-trust__item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+@media (min-width: 1024px) {
+	.sk-trust__list { grid-template-columns: repeat(5, 1fr); padding-block: var(--sk-space-10); gap: var(--sk-space-4); }
+	.sk-trust__item:last-child:nth-child(odd) { grid-column: auto; }
+}
+
+/* Category cards */
+/* object-fit: contain (not cover) — category photos are admin-uploaded
+   with unpredictable aspect ratios; contain guarantees the whole photo
+   stays visible instead of being cropped to fill the box. */
+.sk-category-card__media { aspect-ratio: 4 / 3; overflow: hidden; background: var(--sk-surface); }
+.sk-category-card__media img { width: 100%; height: 100%; object-fit: contain; transition: transform var(--sk-motion-base); }
+.sk-category-card:hover .sk-category-card__media img { transform: scale(1.05); }
+.sk-category-card__body { padding: var(--sk-space-4); }
+.sk-category-card__title { font-size: var(--sk-text-lg); margin-bottom: var(--sk-space-1); }
+.sk-category-card__desc { color: var(--sk-muted); font-size: var(--sk-text-sm); margin-bottom: var(--sk-space-2); }
+.sk-category-card__cta { font-size: var(--sk-text-sm); font-weight: 700; color: var(--sk-accent); }
+
+/* Team CTA */
+.sk-team-cta {
+	position: relative;
+	background: var(--sk-ink);
+	color: #fff;
+	overflow: hidden;
+}
+.sk-team-cta::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background-image: repeating-linear-gradient(
+		-35deg,
+		rgba(228, 35, 27, 0.10) 0,
+		rgba(228, 35, 27, 0.10) 2px,
+		transparent 2px,
+		transparent 46px
+	);
+	pointer-events: none;
+}
+.sk-team-cta__inner { position: relative; padding-block: var(--sk-space-16); text-align: center; max-width: 720px; margin-inline: auto; }
+.sk-team-cta__title { font-size: var(--sk-text-2xl); text-transform: uppercase; }
+.sk-team-cta__subtitle { color: rgba(255, 255, 255, 0.7); font-size: var(--sk-text-lg); }
+.sk-team-cta__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--sk-space-3); margin-top: var(--sk-space-6); }
+@media (min-width: 768px) {
+	.sk-team-cta__title { font-size: var(--sk-text-3xl); }
+}
+
+/* Social proof — honest empty state, not a "something's missing" box */
+.sk-social-proof__empty {
+	background: var(--sk-surface);
+	border-radius: var(--sk-radius-lg);
+	padding: var(--sk-space-10) var(--sk-space-8);
+	text-align: center;
+	color: var(--sk-muted);
+}
+.sk-social-proof__empty svg { color: var(--sk-line); margin: 0 auto var(--sk-space-4); }
+.sk-social-proof__empty p { margin: 0; font-size: var(--sk-text-base); }
+.sk-testimonial { padding: var(--sk-space-6); }
+.sk-testimonial__quote { font-size: var(--sk-text-lg); }
+.sk-testimonial__author { font-weight: 700; color: var(--sk-muted); margin: 0; }

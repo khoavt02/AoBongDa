@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1250" width="1000" height="1250" role="img" aria-label="SportKit">
+	<title>Development placeholder — swap for real product/team photography</title>
+	<defs>
+		<linearGradient id="skHeroBg" x1="0" y1="0" x2="1" y2="1">
+			<stop offset="0" stop-color="#101B33"/>
+			<stop offset="1" stop-color="#0E1013"/>
+		</linearGradient>
+	</defs>
+	<rect width="1000" height="1250" fill="url(#skHeroBg)"/>
+	<polygon points="1000,0 1000,900 640,0" fill="#E4231B" opacity="0.08"/>
+	<g stroke="#F4F5F7" stroke-opacity="0.22" stroke-width="3" fill="none">
+		<path d="M320 360 L430 300 C460 380 540 380 570 300 L680 360 L720 470 L640 510 L640 900 L360 900 L360 510 L280 470 Z"/>
+	</g>
+	<rect x="0" y="1180" width="1000" height="2" fill="#E4231B"/>
+	<text x="60" y="1140" font-family="-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="34" font-weight="800" letter-spacing="6" fill="#F4F5F7">SPORTKIT</text>
+</svg>
