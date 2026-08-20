@@ -22,7 +22,7 @@ $contact = sportkit_get_contact_info();
 			<li><a href="<?php echo esc_url( home_url( '/ao-bong-da-thiet-ke/' ) ); ?>"><?php esc_html_e( 'Áo bóng đá thiết kế', 'sportkit' ); ?></a></li>
 			<li><a href="<?php echo esc_url( home_url( '/ao-team/' ) ); ?>"><?php esc_html_e( 'Áo team', 'sportkit' ); ?></a></li>
 			<li><a href="<?php echo esc_url( home_url( '/ao-pickerball/' ) ); ?>"><?php esc_html_e( 'Áo pickerball', 'sportkit' ); ?></a></li>
-			<li><a href="<?php echo esc_url( home_url( '/san-pham/' ) ); ?>"><?php esc_html_e( 'Tất cả sản phẩm', 'sportkit' ); ?></a></li>
+			<li><a href="<?php echo esc_url( function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : home_url( '/san-pham/' ) ); ?>"><?php esc_html_e( 'Tất cả sản phẩm', 'sportkit' ); ?></a></li>
 		</ul>
 	</div>
 

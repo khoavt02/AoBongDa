@@ -193,6 +193,15 @@ function sportkit_seed_draw_headband( $image, $cx, $cy, $fg, $bg ) {
 	imageellipse( $image, $cx, $cy, 480, 300, $bg );
 }
 
+function sportkit_seed_draw_rounded_rect( $image, $x1, $y1, $x2, $y2, $radius, $color ) {
+	imagefilledrectangle( $image, $x1 + $radius, $y1, $x2 - $radius, $y2, $color );
+	imagefilledrectangle( $image, $x1, $y1 + $radius, $x2, $y2 - $radius, $color );
+	imagefilledellipse( $image, $x1 + $radius, $y1 + $radius, $radius * 2, $radius * 2, $color );
+	imagefilledellipse( $image, $x2 - $radius, $y1 + $radius, $radius * 2, $radius * 2, $color );
+	imagefilledellipse( $image, $x1 + $radius, $y2 - $radius, $radius * 2, $radius * 2, $color );
+	imagefilledellipse( $image, $x2 - $radius, $y2 - $radius, $radius * 2, $radius * 2, $color );
+}
+
 function sportkit_seed_placeholder_image( $label, $hex_bg, $hex_fg, $shape = 'jersey' ) {
 	$width  = 900;
 	$height = 1125;
@@ -201,20 +210,40 @@ function sportkit_seed_placeholder_image( $label, $hex_bg, $hex_fg, $shape = 'je
 
 	list( $r1, $g1, $b1 ) = sscanf( $hex_bg, '%02x%02x%02x' );
 	list( $r2, $g2, $b2 ) = sscanf( $hex_fg, '%02x%02x%02x' );
-	$bg      = imagecolorallocate( $image, $r1, $g1, $b1 );
-	$bg_soft = imagecolorallocate( $image, max( 0, $r1 - 8 ), max( 0, $g1 - 8 ), max( 0, $b1 - 6 ) );
-	$fg      = imagecolorallocate( $image, $r2, $g2, $b2 );
-	$muted   = imagecolorallocate( $image, 0x9c, 0xa1, 0xa8 );
+	$fg = imagecolorallocate( $image, $r2, $g2, $b2 );
 
-	// Flat fill plus a soft diagonal corner overlay — a cheap depth
-	// cue so product shots don't read as flatter than the hero/category
-	// art, without the cost of a true per-pixel gradient.
-	imagefilledrectangle( $image, 0, 0, $width, $height, $bg );
-	imagefilledpolygon( $image, array( $width, 0, $width, (int) ( $height * 0.55 ), (int) ( $width * 0.6 ), 0 ), $bg_soft );
+	// Soft top-to-bottom backdrop gradient (a per-row blend — GD has no
+	// native 2D gradient fill) so the placeholder reads as a lit product
+	// shot rather than a flat technical swatch.
+	$r_end = max( 0, $r1 - 22 );
+	$g_end = max( 0, $g1 - 20 );
+	$b_end = max( 0, $b1 - 18 );
+	for ( $y = 0; $y < $height; $y++ ) {
+		$t   = $y / $height;
+		$row = imagecolorallocate(
+			$image,
+			(int) ( $r1 + ( $r_end - $r1 ) * $t ),
+			(int) ( $g1 + ( $g_end - $g1 ) * $t ),
+			(int) ( $b1 + ( $b_end - $b1 ) * $t )
+		);
+		imageline( $image, 0, $y, $width, $y, $row );
+	}
+
+	// A raised card panel (rounded corners + soft contact shadow) behind
+	// the icon, rather than the icon sitting directly on the gradient —
+	// the same "product on a card" language as the site's real photography.
+	$margin       = 60;
+	$radius       = 32;
+	$panel_bottom = $height - 90;
+	$shadow       = imagecolorallocatealpha( $image, 0, 0, 0, 105 );
+	imagefilledellipse( $image, (int) ( $width / 2 ), $panel_bottom + 18, $width - $margin * 2 - 40, 60, $shadow );
+
+	$bg = imagecolorallocate( $image, $r1, $g1, $b1 );
+	sportkit_seed_draw_rounded_rect( $image, $margin, $margin, $width - $margin, $panel_bottom, $radius, $bg );
 
 	$cx = (int) ( $width / 2 );
-	$cy = (int) ( $height / 2 ) - 40;
-	imagesetthickness( $image, 3 );
+	$cy = (int) ( $margin + ( $panel_bottom - $margin ) / 2 ) - 20;
+	imagesetthickness( $image, 4 );
 
 	if ( 'socks' === $shape ) {
 		sportkit_seed_draw_sock( $image, $cx - 90, $cy, $fg, $bg );
@@ -241,7 +270,6 @@ function sportkit_seed_placeholder_image( $label, $hex_bg, $hex_fg, $shape = 'je
 		// product shape instead of a technical wireframe drawing.
 		imagefilledpolygon( $image, $points, $fg );
 		imagepolygon( $image, $points, $bg );
-		imagefilledrectangle( $image, $cx - 24, $cy - 260, $cx + 24, $cy + 300, $bg );
 	} else {
 		$points = array(
 			$cx - 190, $cy - 260,
@@ -275,13 +303,14 @@ function sportkit_seed_placeholder_image( $label, $hex_bg, $hex_fg, $shape = 'je
 		), $bg );
 	}
 
-	$text       = 'SPORTKIT';
-	$font       = 5;
-	$text_width = imagefontwidth( $font ) * strlen( $text );
-	imagestring( $image, $font, (int) ( ( $width - $text_width ) / 2 ), $height - 70, $text, $muted );
+	// Brand accent bar — same red used for buttons/badges/category art,
+	// so a product tile reads as part of the same visual system instead
+	// of a generic dev-doodle placeholder.
+	$accent = imagecolorallocate( $image, 0xe4, 0x23, 0x1b );
+	imagefilledrectangle( $image, 0, $height - 8, $width, $height, $accent );
 
 	ob_start();
-	imagejpeg( $image, null, 82 );
+	imagejpeg( $image, null, 88 );
 	$data = ob_get_clean();
 	imagedestroy( $image );
 

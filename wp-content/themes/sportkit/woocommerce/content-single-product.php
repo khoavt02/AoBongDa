@@ -45,6 +45,7 @@ if ( function_exists( 'WC' ) && isset( WC()->structured_data ) ) {
 		<?php endif; ?>
 
 		<?php woocommerce_template_single_title(); ?>
+		<?php woocommerce_template_single_rating(); ?>
 
 		<div class="sk-product__price">
 			<?php woocommerce_template_single_price(); ?>

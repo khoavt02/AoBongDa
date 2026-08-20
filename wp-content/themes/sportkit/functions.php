@@ -24,6 +24,8 @@ $sportkit_modules = array(
 	'inc/performance.php',
 	'inc/security.php',
 	'inc/tracking.php',
+	'inc/dev-social-proof.php',
+	'inc/dev-reviews.php',
 );
 
 foreach ( $sportkit_modules as $sportkit_module ) {

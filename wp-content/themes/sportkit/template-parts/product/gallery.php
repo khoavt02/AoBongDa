@@ -26,7 +26,7 @@ if ( empty( $image_ids ) ) {
 			<div class="sk-gallery__slide" id="sk-gallery-slide-<?php echo esc_attr( $index ); ?>">
 				<?php
 				if ( $image_id ) {
-					echo sportkit_attachment_image( $image_id, 'sportkit-hero', 0 === $index ? 'eager' : 'lazy', '', $product->get_name() ); // phpcs:ignore
+					echo sportkit_attachment_image( $image_id, 'sportkit-gallery', 0 === $index ? 'eager' : 'lazy', '', $product->get_name() ); // phpcs:ignore
 				} else {
 					echo '<img src="' . esc_url( SPORTKIT_THEME_URI . '/assets/images/placeholder-product.svg' ) . '" alt="" />';
 				}

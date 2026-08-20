@@ -50,6 +50,12 @@ function sportkit_theme_setup() {
 	add_image_size( 'sportkit-card', 640, 800, true );
 	add_image_size( 'sportkit-hero', 1600, 1000, true );
 	add_image_size( 'sportkit-thumb', 160, 200, true );
+	// Product gallery main image — matches the 4:5 aspect-ratio the
+	// gallery CSS actually renders at (.sk-gallery__slide). Using
+	// sportkit-hero (16:10) here double-cropped every product photo:
+	// once server-side to a landscape ratio, then again by object-fit
+	// on the portrait CSS box.
+	add_image_size( 'sportkit-gallery', 1000, 1250, true );
 	// Not hard-cropped: category thumbnails are admin-uploaded photos of
 	// unpredictable aspect ratio, so this is scaled to fit within bounds
 	// rather than cropped, and the card CSS shows it via object-fit:
